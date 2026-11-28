@@ -1,0 +1,46 @@
+// CZO — kolory motywu (ciemny / jasny) dla interfejsu i stron wewnętrznych.
+#pragma once
+#include <cstdint>
+
+namespace app {
+
+struct Rgb { uint8_t r, g, b; };
+
+struct Theme {
+    bool dark;
+    Rgb bg;          // pasek kart / tło okna
+    Rgb toolbar;     // pasek narzędzi i aktywna karta
+    Rgb field;       // pole adresu
+    Rgb fieldHover;
+    Rgb text;
+    Rgb muted;
+    Rgb accent;      // #FF5E3A
+    Rgb accent2;     // róż do gradientu logo
+    Rgb privateAcc;  // #9A5CFF
+    Rgb hover;       // tło przycisku pod kursorem
+    Rgb border;
+    Rgb popup;       // tło list rozwijanych
+    Rgb danger;
+};
+
+inline const Theme& themeDark() {
+    static const Theme t{true,
+        {0x17, 0x17, 0x1C}, {0x24, 0x24, 0x2B}, {0x31, 0x31, 0x3A}, {0x3A, 0x3A, 0x44},
+        {0xF2, 0xF2, 0xF5}, {0x9A, 0x9A, 0xA6}, {0xFF, 0x5E, 0x3A}, {0xFF, 0x3D, 0x7F},
+        {0x9A, 0x5C, 0xFF}, {0x33, 0x33, 0x3D}, {0x3A, 0x3A, 0x44}, {0x2A, 0x2A, 0x32},
+        {0xE5, 0x39, 0x35}};
+    return t;
+}
+
+inline const Theme& themeLight() {
+    static const Theme t{false,
+        {0xE9, 0xE9, 0xEE}, {0xF9, 0xF9, 0xFB}, {0xEC, 0xEC, 0xF1}, {0xE2, 0xE2, 0xE8},
+        {0x1D, 0x1D, 0x22}, {0x6B, 0x6B, 0x76}, {0xFF, 0x5E, 0x3A}, {0xFF, 0x3D, 0x7F},
+        {0x8A, 0x4C, 0xF0}, {0xE0, 0xE0, 0xE6}, {0xD4, 0xD4, 0xDC}, {0xFF, 0xFF, 0xFF},
+        {0xD3, 0x2F, 0x2F}};
+    return t;
+}
+
+inline uint32_t rgbToColorref(Rgb c) { return (uint32_t)c.r | ((uint32_t)c.g << 8) | ((uint32_t)c.b << 16); }
+
+}  // namespace app

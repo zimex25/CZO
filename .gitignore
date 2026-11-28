@@ -1,0 +1,16 @@
+# wyniki budowania
+build/
+dist/
+*.o
+*.exe
+*.tmp
+# kompilator krzyżowy (pobierany lokalnie)
+tools/tc/
+# Python
+__pycache__/
+*.pyc
+# edytory / system
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

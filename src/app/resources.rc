@@ -1,0 +1,31 @@
+// GM Browser 3 — zasoby (ikona, manifest, informacje o wersji).
+// Kompilacja: windres -Iassets src/app/resources.rc  (ikona szukana w katalogu assets/)
+#include <winver.h>
+#include <winuser.h>
+
+1 ICON "czo.ico"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "czo.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 4,1,0,0
+PRODUCTVERSION 4,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041504B0"
+    BEGIN
+      VALUE "CompanyName", "Projekt CZO"
+      VALUE "FileDescription", "GM Browser"
+      VALUE "FileVersion", "4.1.0.0"
+      VALUE "ProductName", "GM Browser"
+      VALUE "ProductVersion", "4.1"
+      VALUE "OriginalFilename", "CZO.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0415, 1200
+  END
+END
