@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/czo_logo.png" width="128" alt="CZO logo — portrait of Jan Czochralski"></p>
 
-# CZO — a private browser with its own engine
+# CZO - a private browser with its own engine
 
 **CZO** (named after **Jan Czochralski**, the creator of the single-crystal growth method on which all modern electronics is based) is a lightweight browser for Windows with its **own engine** (HTML, CSS, page layout, rendering). It does not use Chromium, Gecko, or WebKit. It runs as a single `CZO.exe` file (~4.5 MB), with no installation required.
 
